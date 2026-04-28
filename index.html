@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mecsek Menedzsment Kft. — Mérnöki tanácsadó iroda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- ========== TOPBAR ========== -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="mailto:info.mecsekmenedzsment@gmail.com">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          info.mecsekmenedzsment@gmail.com
+        </a>
+        <a href="tel:+36705200034">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.95.68l1.5 4.49a1 1 0 01-.5 1.2l-2.04 1.02a11 11 0 005.5 5.5l1.02-2.04a1 1 0 011.2-.5l4.49 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
+          +36 70 520 0034
+        </a>
+        <span style="display:inline-flex;align-items:center;gap:8px">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" style="color:var(--yellow);width:13px;height:13px"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          7693 Pécs, Tátika utca 11.
+        </span>
+      </div>
+      <div class="topbar-right">
+        <div class="socials" aria-label="Közösségi oldalak">
+          <a href="#" aria-label="LinkedIn"><svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 112.5 6a2.5 2.5 0 012.48-2.5zM3 8h4v13H3zM10 8h3.8v1.8h.06a4.17 4.17 0 013.76-2.06c4.02 0 4.76 2.65 4.76 6.1V21h-4v-5.8c0-1.38-.02-3.15-1.92-3.15-1.92 0-2.21 1.5-2.21 3.05V21h-4V8z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0022 12z"/></svg></a>
+        </div>
+        <span class="sep">|</span>
+        <div class="lang-switch">
+          <a href="#" class="active">HU</a>
+          <span class="sep">|</span>
+          <a href="#">EN</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== HEADER ========== -->
+<header class="header">
+  <div class="container">
+    <nav class="nav">
+      <a href="#" class="logo" aria-label="Mecsek Menedzsment">
+        <img src="uploads/MM-horizontal.png" alt="Mecsek Menedzsment Kft.">
+      </a>
+      <div class="menu">
+        <a href="index.html" class="active">Főoldal</a>
+        <a href="rolunk.html">Rólunk</a>
+        <a href="#services">Szolgáltatások <span class="chev">▾</span></a>
+        <a href="#">Kompetenciák</a>
+        <a href="#featured">Referenciák</a>
+        <a href="#">Kapcsolat</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Keresés">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <a href="#contact" class="btn btn-yellow">
+          Ajánlatkérés
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menü megnyitása">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile menu overlay -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigáció">
+  <div class="mm-top">
+    <a href="#" class="logo" aria-label="Mecsek Menedzsment">
+      <img src="uploads/MM-horizontal.png" alt="Mecsek Menedzsment Kft.">
+    </a>
+    <button class="mm-close" id="mmClose" aria-label="Bezárás">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <a href="index.html" class="mm-link active">Főoldal</a>
+  <a href="rolunk.html" class="mm-link">Rólunk</a>
+  <a href="#services" class="mm-link">Szolgáltatások</a>
+  <a href="#" class="mm-link">Kompetenciák</a>
+  <a href="#featured" class="mm-link">Referenciák</a>
+  <a href="#contact" class="mm-link">Kapcsolat</a>
+  <a href="#contact" class="btn btn-yellow mm-cta" style="justify-content:center">
+    Ajánlatkérés
+    <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+  </a>
+  <div class="mm-foot">
+    <a href="tel:+36705200034"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.95.68l1.5 4.49a1 1 0 01-.5 1.2l-2.04 1.02a11 11 0 005.5 5.5l1.02-2.04a1 1 0 011.2-.5l4.49 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>+36 70 520 0034</a>
+    <a href="mailto:info.mecsekmenedzsment@gmail.com"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>info.mecsekmenedzsment@gmail.com</a>
+  </div>
+</div>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-vertical">EST. — Pécs · Magyarország</div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-meta">
+        <span class="num">01 — MÉRNÖKI TANÁCSADÓ IRODA</span>
+        <span class="bar"></span>
+        <span class="tag">Vízügy · Közlekedés · Mély- és magasépítés</span>
+      </div>
+      <h1>
+        Mérnöki<br>
+        szakértelem<br>
+        az Ön beruházása<br>
+        <span class="accent">szolgálatában.</span>
+      </h1>
+      <p class="hero-sub">
+        Műszaki ellenőrzés, beruházáslebonyolítás és igazságügyi szakértés —
+        teljes körű, független mérnöki támogatás az építőipar minden szakterületén,
+        az előkészítéstől a projektzárásig.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-yellow">
+          Kérjen ajánlatot
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="#services" class="btn btn-outline-light">
+          Szolgáltatásaink
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-pillars" aria-hidden="true">
+    <div class="pillar">
+      <div class="big">30<sup>+</sup></div>
+      <div class="lbl">Szakterületi<br>jogosultság</div>
+    </div>
+    <div class="pillar">
+      <div class="big">2<sup>×</sup></div>
+      <div class="lbl">FIDIC<br>Mérnök</div>
+    </div>
+    <div class="pillar">
+      <div class="big">1,5<sup>Md</sup></div>
+      <div class="lbl">Ft értékű projekt<br>műszaki ellenőrzése</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <div class="txt">
+        <span class="eyebrow">02 — Amivel foglalkozunk</span>
+        <h2>Szolgáltatások,<br>amelyekre<br><span style="color:var(--yellow)">számíthat.</span></h2>
+        <p class="lead">
+          Az építési beruházások teljes életciklusát szakmailag felügyeljük —
+          az előkészítéstől a projektzárásig. Öt fő szolgáltatási területen dolgozunk,
+          egymással összefüggésben és koherensen.
+        </p>
+      </div>
+      <a href="#" class="btn btn-outline-dark">
+        Minden szolgáltatás
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+
+    <div class="services-grid">
+      <!-- 01 -->
+      <a class="service" href="#">
+        <div class="svc-head">
+          <div class="svc-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 4.5-3.5 8.5-8 9-4.5-.5-8-4.5-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <span class="svc-num">01</span>
+        </div>
+        <h3 class="svc-title">Műszaki ellenőrzés</h3>
+        <p class="svc-desc">
+          Független, jogszabályi követelményeknek megfelelő építésfelügyelet
+          a kivitelezés teljes folyamatában. 191/2009 és a 2023. évi C. tv. szerint.
+        </p>
+        <span class="svc-link">
+          Bővebben
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 14"><path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4m0 0l-4 4m4-4H3"/></svg>
+        </span>
+      </a>
+
+      <!-- 02 -->
+      <a class="service" href="#">
+        <div class="svc-head">
+          <div class="svc-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h12l4 4v12H4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 4v4h4M8 13h8M8 17h5"/></svg>
+          </div>
+          <span class="svc-num">02</span>
+        </div>
+        <h3 class="svc-title">Mérnöki tanácsadás</h3>
+        <p class="svc-desc">
+          Szakmai döntéstámogatás öt fázisban: előkészítés, tervezés, közbeszerzés,
+          kivitelezés, projektzárás — végigkísérjük a beruházást.
+        </p>
+        <span class="svc-link">
+          Bővebben
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 14"><path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4m0 0l-4 4m4-4H3"/></svg>
+        </span>
+      </a>
+
+      <!-- 03 -->
+      <a class="service" href="#">
+        <div class="svc-head">
+          <div class="svc-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M3 12h18M3 18h12"/><circle cx="20" cy="18" r="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="svc-num">03</span>
+        </div>
+        <h3 class="svc-title">Beruházás&shy;lebonyolítás</h3>
+        <p class="svc-desc">
+          FIDIC Mérnöki tevékenység és teljes körű beruházáslebonyolítás —
+          hat fázisban, egy kézben, a 266/2013 Korm. rend. szerint.
+        </p>
+        <span class="svc-link">
+          Bővebben
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 14"><path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4m0 0l-4 4m4-4H3"/></svg>
+        </span>
+      </a>
+
+      <!-- 04 -->
+      <a class="service" href="#">
+        <div class="svc-head">
+          <div class="svc-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 7h14M5 7l-2 5h4zM19 7l2 5h-4zM4 17h4M16 17h4"/></svg>
+          </div>
+          <span class="svc-num">04</span>
+        </div>
+        <h3 class="svc-title">Igazságügyi szakértés</h3>
+        <p class="svc-desc">
+          Pártatlan, bíróság előtt is vállalható szakértői vélemények épületkárok,
+          hibás kivitelezés és minőségi viták eseteire. 2016. évi XXIX. tv.
+        </p>
+        <span class="svc-link">
+          Bővebben
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 14"><path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4m0 0l-4 4m4-4H3"/></svg>
+        </span>
+      </a>
+
+      <!-- 05 -->
+      <a class="service" href="#">
+        <div class="svc-head">
+          <div class="svc-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 21V9l8-6 8 6v12"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 21v-7h6v7M11 13l1 1 2-2"/></svg>
+          </div>
+          <span class="svc-num">05</span>
+        </div>
+        <h3 class="svc-title">Építésügyi szakértés</h3>
+        <p class="svc-desc">
+          Építésügyi műszaki szakértői vélemények, jogszabályi megfelelés-vizsgálat,
+          vitás ügyek, értékbecslés és kárelemzés — hat feladatcsoportban.
+        </p>
+        <span class="svc-link">
+          Bővebben
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 14"><path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4m0 0l-4 4m4-4H3"/></svg>
+        </span>
+      </a>
+
+      <!-- 06 - highlight card (contact) -->
+      <a class="service" href="#contact" style="background:var(--black);color:var(--white)">
+        <div class="svc-head">
+          <div class="svc-icon" style="background:var(--yellow);color:var(--black);border-color:var(--yellow)">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <span class="svc-num" style="color:#3a3a3a">06</span>
+        </div>
+        <h3 class="svc-title" style="color:var(--white)">Nem találja, amit keres?</h3>
+        <p class="svc-desc" style="color:#B8B8B8">
+          Specifikus mérnöki feladat, egyedi projekt? Vegye fel velünk a kapcsolatot —
+          az első konzultáció mindig ingyenes.
+        </p>
+        <span class="svc-link" style="color:var(--yellow)">
+          Kapcsolatfelvétel
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 14"><path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4m0 0l-4 4m4-4H3"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section class="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img">
+        <div class="img-inner" style="background-image:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1000&q=80&auto=format&fit=crop');background-size:cover;background-position:center"></div>
+        <div class="badge">
+          <div class="yr">30<span style="font-size:28px">+</span></div>
+          <div class="txt">Szakági<br>kompetencia<br>egy irodában</div>
+        </div>
+      </div>
+      <div class="about-content">
+        <span class="eyebrow">03 — Rólunk</span>
+        <h2>Független<br>mérnöki<br><span class="y">állásfoglalás.</span></h2>
+        <p>
+          A Mecsek Menedzsment Kft. magasan kvalifikált, független mérnöki tanácsadó iroda
+          Pécsen. Az építési beruházások teljes életciklusát szakmailag felügyeljük —
+          az előkészítéstől a projektzárásig.
+        </p>
+        <p>
+          Erősségünk a rendkívül széles kompetenciaspektrum: vízügyi, közlekedési,
+          mélyépítési, magasépítési és hírközlési szakterületek — hatósági és
+          igazságügyi szakértői jogosultságokkal együtt.
+        </p>
+
+        <ul class="about-checks">
+          <li>
+            <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            Teljes szakterületi lefedettség
+          </li>
+          <li>
+            <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            FIDIC minősített mérnökök
+          </li>
+          <li>
+            <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            Igazságügyi szakértői jogosultság
+          </li>
+          <li>
+            <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            Teljes életciklus-támogatás
+          </li>
+        </ul>
+
+        <a href="rolunk.html" class="btn btn-outline-dark">
+          Ismerjen meg minket
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NUMBERS ========== -->
+<section class="numbers">
+  <div class="numbers-grid">
+    <div class="num-cell">
+      <div class="n-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9-4 9 4-9 4-9-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>
+      </div>
+      <div>
+        <div class="n-val">30<sup>+</sup></div>
+        <div class="n-lbl">Szakági<br>jogosultság</div>
+      </div>
+    </div>
+    <div class="num-cell">
+      <div class="n-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15c2.761 0 5-2.239 5-5V5H7v5c0 2.761 2.239 5 5 5zM12 15v4m-4 2h8M7 5H4v3a3 3 0 003 3M17 5h3v3a3 3 0 01-3 3"/></svg>
+      </div>
+      <div>
+        <div class="n-val">2</div>
+        <div class="n-lbl">FIDIC<br>mérnök</div>
+      </div>
+    </div>
+    <div class="num-cell">
+      <div class="n-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M12 3l8 4v5c0 4.5-3.5 8.5-8 9-4.5-.5-8-4.5-8-9V7l8-4z"/></svg>
+      </div>
+      <div>
+        <div class="n-val">5</div>
+        <div class="n-lbl">Fő<br>szolgáltatási terület</div>
+      </div>
+    </div>
+    <div class="num-cell">
+      <div class="n-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l9-6 9 6v12H3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 21V12h6v9"/></svg>
+      </div>
+      <div>
+        <div class="n-val">1,5<sup>Md</sup></div>
+        <div class="n-lbl">Ft értékű aktív<br>beruházás</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHY US ========== -->
+<section class="why">
+  <div class="container">
+    <div class="section-head">
+      <div class="txt">
+        <span class="eyebrow">04 — Miért minket?</span>
+        <h2>Négy ok, amiért<br>érdemes velünk<br><span style="color:var(--yellow)">dolgoznia.</span></h2>
+      </div>
+    </div>
+    <div class="why-grid">
+      <div class="why-cell">
+        <div class="why-num">01</div>
+        <div class="why-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M3 12h18M3 17h18M7 3v18M12 3v18M17 3v18"/></svg>
+        </div>
+        <h4>Teljes<br>szakterületi lefedettség</h4>
+        <p>Mélyépítés, magasépítés, vízügy, közlekedés és hírközlés — mind egy irodában, egymással koherensen.</p>
+      </div>
+      <div class="why-cell">
+        <div class="why-num">02</div>
+        <div class="why-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15l-3-3h6z"/><rect x="4" y="4" width="16" height="16" stroke-linecap="round" stroke-linejoin="round"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 8h8v4H8z"/></svg>
+        </div>
+        <h4>Hatósági<br>jogosultságok</h4>
+        <p>FIDIC, MV-É, ME-É, SZVV, SZÉM, igazságügyi szakértés — minden fontos jogosultság nálunk megvan.</p>
+      </div>
+      <div class="why-cell">
+        <div class="why-num">03</div>
+        <div class="why-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 7h14M5 7l-2 5h4zM19 7l2 5h-4z"/></svg>
+        </div>
+        <h4>Független<br>állásfoglalás</h4>
+        <p>Pártatlan, szakmai döntések. Sem kivitelezőhöz, sem megrendelőhöz nem kötődünk — csak a szakmai igazsághoz.</p>
+      </div>
+      <div class="why-cell">
+        <div class="why-num">04</div>
+        <div class="why-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="9" r="2" stroke-linecap="round" stroke-linejoin="round"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.5 1.8-4.5 4-5"/></svg>
+        </div>
+        <h4>Tapasztalt<br>szakember-csapat</h4>
+        <p>Okleveles építőmérnökök, szakmérnökök, közgazdász-vezetés és FIDIC mérnöki minősítés.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FEATURED PROJECT ========== -->
+<section class="featured" id="featured">
+  <div class="featured-grid">
+    <div class="featured-img">
+      <div class="tape">Kiemelt referencia · 2024 — 2026</div>
+      <div class="corner">Siófok / Balaton</div>
+    </div>
+    <div class="featured-content">
+      <span class="eyebrow on-dark">05 — Referencia</span>
+      <h2>Siófok Galerius<br>fürdő <span>felújítása.</span></h2>
+
+      <div class="dates">
+        <div class="d">
+          <div class="lbl">Kezdés</div>
+          <div class="val">2024. 08.</div>
+        </div>
+        <div class="d">
+          <div class="lbl">Átadás</div>
+          <div class="val">2026. 02.</div>
+        </div>
+        <div class="d">
+          <div class="lbl">Szakterület</div>
+          <div class="val">Komplex</div>
+        </div>
+      </div>
+
+      <p>
+        Komplex műszaki ellenőrzés a Siófok Galerius fürdő teljes körű felújítási
+        projektjében — magasépítési, vízépítési, épületvillamossági és épületgépészeti
+        szakterületeken egyidejűleg, a kivitelezés teljes folyamatában.
+      </p>
+
+      <div class="amount">
+        <div class="val">1 568 921 584</div>
+        <div class="unit">Ft + ÁFA beruházási érték</div>
+      </div>
+
+      <div class="featured-tags">
+        <span>Magasépítés</span>
+        <span>Vízépítés</span>
+        <span>Épületvillamosság</span>
+        <span>Épületgépészet</span>
+      </div>
+
+      <div>
+        <a href="#" class="btn btn-yellow">
+          Összes referenciánk
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TEAM ========== -->
+<section class="team">
+  <div class="container">
+    <div class="section-head">
+      <div class="txt">
+        <span class="eyebrow">06 — Csapat</span>
+        <h2>Akik a projekt<br>mögött <span style="color:var(--yellow)">állnak.</span></h2>
+        <p class="lead">
+          Három vezető szakember, 30+ szakági jogosultság, évtizedes építőipari
+          tapasztalat — okleveles mérnökökkel, szakmérnökökkel és közgazdász vezetéssel.
+        </p>
+      </div>
+    </div>
+
+    <div class="team-grid">
+      <div class="member">
+        <div class="member-img" style="background-image:url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=80&auto=format&fit=crop')">
+          <div class="member-overlay">
+            <span class="role">— Ügyvezető</span>
+            <div class="socials-m">
+              <a href="#" aria-label="LinkedIn"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 112.5 6a2.5 2.5 0 012.48-2.5zM3 8h4v13H3zM10 8h3.8v1.8h.06a4.17 4.17 0 013.76-2.06c4.02 0 4.76 2.65 4.76 6.1V21h-4v-5.8c0-1.38-.02-3.15-1.92-3.15-1.92 0-2.21 1.5-2.21 3.05V21h-4V8z"/></svg></a>
+              <a href="#" aria-label="Email"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="member-body">
+          <div class="title">Pénzügyi & közbeszerzési vezető</div>
+          <h3>Elekes Judit Mária</h3>
+          <p>Okleveles közgazda, közbeszerzési referens. A cég pénzügyi és közbeszerzési folyamatainak felelős vezetője.</p>
+          <ul class="member-credentials">
+            <li>Okleveles közgazda</li>
+            <li>Közbeszerzési referens</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="member highlight">
+        <div class="member-img" style="background-image:url('https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?w=800&q=80&auto=format&fit=crop')">
+          <div class="member-overlay">
+            <span class="role">— Vezető mérnök</span>
+            <div class="socials-m">
+              <a href="#" aria-label="LinkedIn"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 112.5 6a2.5 2.5 0 012.48-2.5zM3 8h4v13H3zM10 8h3.8v1.8h.06a4.17 4.17 0 013.76-2.06c4.02 0 4.76 2.65 4.76 6.1V21h-4v-5.8c0-1.38-.02-3.15-1.92-3.15-1.92 0-2.21 1.5-2.21 3.05V21h-4V8z"/></svg></a>
+              <a href="#" aria-label="Email"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="member-body">
+          <div class="title">Vezető mérnök · Vízügyi szakterület</div>
+          <h3>Beke László</h3>
+          <p>30+ szakági jogosultsággal rendelkező FIDIC mérnök. Vízellátás, csatornázás-szennyvíztisztítás szakmérnök.</p>
+          <ul class="member-credentials">
+            <li class="hl">FIDIC Mérnök</li>
+            <li>Építőmérnök</li>
+            <li>Vízellátás szakmérnök</li>
+            <li>Csatornázás szakmérnök</li>
+            <li class="hl">SZVV 3.2–3.5</li>
+            <li>MV-VZ · ME-VZ</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="member">
+        <div class="member-img" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80&auto=format&fit=crop')">
+          <div class="member-overlay">
+            <span class="role">— Vezető mérnök</span>
+            <div class="socials-m">
+              <a href="#" aria-label="LinkedIn"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 112.5 6a2.5 2.5 0 012.48-2.5zM3 8h4v13H3zM10 8h3.8v1.8h.06a4.17 4.17 0 013.76-2.06c4.02 0 4.76 2.65 4.76 6.1V21h-4v-5.8c0-1.38-.02-3.15-1.92-3.15-1.92 0-2.21 1.5-2.21 3.05V21h-4V8z"/></svg></a>
+              <a href="#" aria-label="Email"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="member-body">
+          <div class="title">Vezető mérnök · Magas-/mélyépítés</div>
+          <h3>Farkas Pál András</h3>
+          <p>Építőmérnök, atomerőművi üzemeltetési szakmérnök, FIDIC Mérnök. Szerkezet-építőmérnöki tanulmányai folyamatban.</p>
+          <ul class="member-credentials">
+            <li>FIDIC Mérnök</li>
+            <li>Építőmérnök</li>
+            <li>Atomerőművi szakm.</li>
+            <li>Beruházáslebonyolítás</li>
+            <li>Építési szakértés</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA BAND ========== -->
+<section class="cta-band" id="contact">
+  <div class="container">
+    <div class="cta-band-inner">
+      <div>
+        <span class="eyebrow" style="color:var(--black)">07 — Kapcsolat</span>
+        <h2 style="margin-top:16px">Van beruházása,<br>amelyhez mérnöki<br>támogatást keres?</h2>
+      </div>
+      <div class="actions">
+        <a class="tel" href="tel:+36705200034">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.95.68l1.5 4.49a1 1 0 01-.5 1.2l-2.04 1.02a11 11 0 005.5 5.5l1.02-2.04a1 1 0 011.2-.5l4.49 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
+          +36 70 520 0034
+        </a>
+        <a href="#" class="btn">
+          Lépjen velünk kapcsolatba
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-col">
+        <a href="#" class="logo" style="margin-bottom:24px" aria-label="Mecsek Menedzsment Kft.">
+          <img src="uploads/MM-horizontal.png" alt="Mecsek Menedzsment Kft.">
+        </a>
+        <p style="margin-top:20px;max-width:36ch">
+          Független mérnöki tanácsadó iroda Pécsről. Az építési beruházások teljes
+          életciklusát szakmailag felügyeljük — az előkészítéstől a projektzárásig.
+        </p>
+        <div class="footer-contact">
+          <div class="ln">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>7693 Pécs, Tátika utca 11.</span>
+          </div>
+          <div class="ln">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.95.68l1.5 4.49a1 1 0 01-.5 1.2l-2.04 1.02a11 11 0 005.5 5.5l1.02-2.04a1 1 0 011.2-.5l4.49 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
+            <a href="tel:+36705200034">+36 70 520 0034</a>
+          </div>
+          <div class="ln">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <a href="mailto:info.mecsekmenedzsment@gmail.com">info.mecsekmenedzsment@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Szolgáltatások</h5>
+        <ul>
+          <li><a href="#">Műszaki ellenőrzés</a></li>
+          <li><a href="#">Mérnöki tanácsadás</a></li>
+          <li><a href="#">Beruházáslebonyolítás</a></li>
+          <li><a href="#">Igazságügyi szakértés</a></li>
+          <li><a href="#">Építésügyi szakértés</a></li>
+        </ul>
+        <div style="margin-top:32px">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--white);margin-bottom:12px">Kövessen minket</div>
+          <div class="socials" style="gap:10px">
+            <a href="#" aria-label="LinkedIn" style="width:36px;height:36px;border:1px solid #222;display:grid;place-items:center;color:#A8A8A8;transition:all .2s" onmouseover="this.style.background='var(--yellow)';this.style.color='var(--black)';this.style.borderColor='var(--yellow)'" onmouseout="this.style.background='';this.style.color='';this.style.borderColor='#222'">
+              <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 112.5 6a2.5 2.5 0 012.48-2.5zM3 8h4v13H3zM10 8h3.8v1.8h.06a4.17 4.17 0 013.76-2.06c4.02 0 4.76 2.65 4.76 6.1V21h-4v-5.8c0-1.38-.02-3.15-1.92-3.15-1.92 0-2.21 1.5-2.21 3.05V21h-4V8z"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook" style="width:36px;height:36px;border:1px solid #222;display:grid;place-items:center;color:#A8A8A8;transition:all .2s" onmouseover="this.style.background='var(--yellow)';this.style.color='var(--black)';this.style.borderColor='var(--yellow)'" onmouseout="this.style.background='';this.style.color='';this.style.borderColor='#222'">
+              <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0022 12z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Információk</h5>
+        <ul>
+          <li><a href="rolunk.html">Rólunk</a></li>
+          <li><a href="#">Kompetenciák</a></li>
+          <li><a href="#">Referenciák</a></li>
+          <li><a href="#">Kapcsolat</a></li>
+          <li><a href="#">Adatvédelem</a></li>
+          <li><a href="#">Impresszum</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 Mecsek Menedzsment Kft. Minden jog fenntartva.</div>
+      <div class="legal">
+        <a href="#">Adatvédelem</a>
+        <a href="#">Impresszum</a>
+        <a href="#">Sütikezelés</a>
+      </div>
+    </div>
+  </div>
+  <div class="sun-strip"></div>
+</footer>
+
+<script>
+  // small: close menu when clicking link, animate number counting (subtle)
+  document.querySelectorAll('.num-cell').forEach((cell,i)=>{
+    cell.style.opacity='0';cell.style.transform='translateY(16px)';
+    setTimeout(()=>{cell.style.transition='opacity .5s ease, transform .5s ease';cell.style.opacity='1';cell.style.transform='translateY(0)'},200+i*120);
+  });
+
+  // Hamburger / mobile menu
+  const hamburger=document.getElementById('hamburger');
+  const mm=document.getElementById('mobileMenu');
+  const mmClose=document.getElementById('mmClose');
+  function closeMM(){mm.classList.remove('open');document.body.style.overflow=''}
+  if(hamburger){hamburger.addEventListener('click',()=>{mm.classList.add('open');document.body.style.overflow='hidden'})}
+  if(mmClose){mmClose.addEventListener('click',closeMM)}
+  if(mm){mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMM))}
+
+  // Highlight yellow as sticky nav scrolls
+  const header=document.querySelector('.header');
+  window.addEventListener('scroll',()=>{
+    if(window.scrollY>12){header.style.boxShadow='0 6px 24px rgba(0,0,0,.06)'}
+    else{header.style.boxShadow='none'}
+  });
+</script>
+
+</body>
+</html>

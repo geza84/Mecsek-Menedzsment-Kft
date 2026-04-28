@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rólunk — Mecsek Menedzsment Kft.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+
+<style>
+  /* ---------- PAGE HERO (subpage) ---------- */
+  .page-hero{
+    position:relative;
+    background:var(--black);
+    color:var(--white);
+    overflow:hidden;
+    padding:96px 0 88px;
+  }
+  .page-hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(105deg,rgba(0,0,0,.94) 0%, rgba(0,0,0,.78) 50%, rgba(0,0,0,.55) 100%),
+      url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1920&q=80&auto=format&fit=crop');
+    background-size:cover;background-position:center;
+  }
+  .page-hero::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(90deg, transparent 0 119px, rgba(255,255,255,.04) 119px 120px);
+  }
+  .page-hero .container{position:relative;z-index:2}
+  .page-hero h1{
+    color:var(--white);font-size:clamp(48px,7vw,84px);
+    max-width:14ch;margin:18px 0 22px;
+  }
+  .page-hero h1 .accent{color:var(--yellow)}
+  .page-hero p.lead{font-size:17px;color:#C8C8C8;max-width:62ch}
+  .crumbs{
+    display:flex;gap:12px;align-items:center;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:12px;letter-spacing:.25em;text-transform:uppercase;font-weight:600;
+    color:#A8A8A8;margin-bottom:8px;
+  }
+  .crumbs a{color:#C8C8C8;transition:color .2s}
+  .crumbs a:hover{color:var(--yellow)}
+  .crumbs .sep{color:var(--yellow);font-size:14px}
+  .crumbs .here{color:var(--yellow)}
+
+  /* ---------- ORG CHART ---------- */
+  .org{padding:120px 0;background:var(--white)}
+  .org-chart{
+    margin-top:48px;
+    display:flex;flex-direction:column;align-items:center;gap:0;
+    position:relative;
+  }
+  .org-row{
+    display:flex;justify-content:center;
+    gap:48px;position:relative;width:100%;
+  }
+  .org-card{
+    background:var(--white);
+    border:1px solid var(--gray-100);
+    padding:28px 32px 26px;
+    width:300px;text-align:center;
+    position:relative;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .org-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.06)}
+  .org-card.lead{border-top:3px solid var(--yellow)}
+  .org-card .role{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;
+    color:var(--yellow);
+  }
+  .org-card h3{font-size:24px;margin:10px 0 8px;color:var(--ink);text-transform:none;letter-spacing:0}
+  .org-card .area{font-size:13px;color:var(--body);line-height:1.55}
+
+  /* connector lines (vertical from top, horizontal across pair) */
+  .org-connector{
+    width:1px;height:40px;background:var(--gray-200);
+  }
+  .org-row.row-2{padding-top:20px}
+  .org-row.row-2::before{
+    content:"";position:absolute;top:0;
+    left:calc(50% - 174px);width:348px;height:1px;
+    background:var(--gray-200);
+  }
+  .org-row.row-2 .org-card::before{
+    content:"";position:absolute;top:-20px;left:50%;
+    width:1px;height:20px;background:var(--gray-200);
+  }
+
+  /* ---------- DETAILED PROFILES ---------- */
+  .profiles{padding:120px 0;background:var(--gray-50)}
+  .profile{
+    display:grid;grid-template-columns:1fr 1.55fr;
+    background:var(--white);
+    margin-bottom:40px;
+    overflow:hidden;
+    border:1px solid var(--gray-100);
+  }
+  .profile:last-child{margin-bottom:0}
+  .profile-img{
+    aspect-ratio:4/5;
+    background-size:cover;background-position:center top;
+    position:relative;
+    border-bottom:4px solid var(--yellow);
+  }
+  .profile-img .num-tape{
+    position:absolute;left:0;top:24px;
+    background:var(--yellow);color:var(--black);
+    padding:10px 18px 9px;
+    font-family:'Barlow Condensed',sans-serif;font-size:12px;
+    font-weight:700;letter-spacing:.25em;text-transform:uppercase;
+  }
+  .profile-img::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.45) 100%);
+  }
+  .profile-img .corner-meta{
+    position:absolute;left:24px;bottom:22px;color:var(--white);z-index:2;
+    font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.3em;
+    text-transform:uppercase;opacity:.85;
+  }
+  .profile-body{padding:48px 56px;display:flex;flex-direction:column;justify-content:center}
+  .profile-body .role{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--yellow);margin-bottom:8px;
+  }
+  .profile-body h3{font-size:34px;margin-bottom:18px;letter-spacing:0}
+  .profile-body p.bio{
+    font-size:15.5px;line-height:1.7;color:var(--body);
+    margin-bottom:32px;max-width:58ch;
+  }
+
+  .cred-group{margin-bottom:22px}
+  .cred-group:last-child{margin-bottom:0}
+  .cred-group h5{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink);margin-bottom:14px;padding-bottom:10px;
+    border-bottom:1px solid var(--gray-100);
+    display:flex;align-items:center;gap:12px;
+  }
+  .cred-group h5::before{
+    content:"";width:18px;height:2px;background:var(--yellow);
+    flex-shrink:0;
+  }
+  .cred-list{
+    list-style:none;display:flex;flex-wrap:wrap;gap:6px;
+    padding:0;margin:0;
+  }
+  .cred-list li{
+    font-family:'Inter',sans-serif;
+    font-size:11.5px;font-weight:600;letter-spacing:.04em;
+    padding:7px 12px;
+    background:var(--gray-50);color:var(--gray-700);
+    border:1px solid var(--gray-100);
+    line-height:1.3;
+  }
+  .cred-list li.hl{
+    background:var(--black);color:var(--yellow);border-color:var(--black);
+  }
+  .cred-list li .code{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;color:var(--ink);margin-right:6px;letter-spacing:.06em;
+  }
+  .cred-list li.hl .code{color:var(--yellow)}
+
+  .competence-link{
+    margin-top:28px;
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;
+    letter-spacing:.22em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:10px;
+    color:var(--ink);transition:gap .2s, color .2s;
+  }
+  .competence-link:hover{gap:14px;color:var(--yellow-dark)}
+  .competence-link svg{width:14px;height:10px;color:var(--yellow)}
+
+  /* mobile */
+  @media (max-width:900px){
+    .page-hero{padding:48px 0 56px}
+
+    .org{padding:64px 0}
+    .org-chart{margin-top:32px;gap:0}
+    .org-row{flex-direction:column;gap:18px;align-items:center}
+    .org-card{width:100%;max-width:100%}
+    .org-connector{display:none}
+    .org-row.row-2{padding-top:0}
+    .org-row.row-2::before{display:none}
+    .org-row.row-2 .org-card::before{display:none}
+
+    .profiles{padding:64px 0}
+    .profile{grid-template-columns:1fr;margin-bottom:28px}
+    .profile-img{aspect-ratio:3/4;border-bottom:4px solid var(--yellow)}
+    .profile-body{padding:32px 24px 40px}
+    .profile-body h3{font-size:26px}
+    .profile-body p.bio{font-size:15px}
+    .cred-group h5{font-size:12px}
+    .cred-list li{font-size:11px;padding:6px 10px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== TOPBAR ========== -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="mailto:info.mecsekmenedzsment@gmail.com">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          info.mecsekmenedzsment@gmail.com
+        </a>
+        <a href="tel:+36705200034">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.95.68l1.5 4.49a1 1 0 01-.5 1.2l-2.04 1.02a11 11 0 005.5 5.5l1.02-2.04a1 1 0 011.2-.5l4.49 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
+          +36 70 520 0034
+        </a>
+        <span style="display:inline-flex;align-items:center;gap:8px">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" style="color:var(--yellow);width:13px;height:13px"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          7693 Pécs, Tátika utca 11.
+        </span>
+      </div>
+      <div class="topbar-right">
+        <div class="socials" aria-label="Közösségi oldalak">
+          <a href="#" aria-label="LinkedIn"><svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 112.5 6a2.5 2.5 0 012.48-2.5zM3 8h4v13H3zM10 8h3.8v1.8h.06a4.17 4.17 0 013.76-2.06c4.02 0 4.76 2.65 4.76 6.1V21h-4v-5.8c0-1.38-.02-3.15-1.92-3.15-1.92 0-2.21 1.5-2.21 3.05V21h-4V8z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0022 12z"/></svg></a>
+        </div>
+        <span class="sep">|</span>
+        <div class="lang-switch">
+          <a href="#" class="active">HU</a>
+          <span class="sep">|</span>
+          <a href="#">EN</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== HEADER ========== -->
+<header class="header">
+  <div class="container">
+    <nav class="nav">
+      <a href="index.html" class="logo" aria-label="Mecsek Menedzsment">
+        <img src="uploads/MM-horizontal.png" alt="Mecsek Menedzsment Kft.">
+      </a>
+      <div class="menu">
+        <a href="index.html">Főoldal</a>
+        <a href="rolunk.html" class="active">Rólunk</a>
+        <a href="index.html#services">Szolgáltatások <span class="chev">▾</span></a>
+        <a href="#">Kompetenciák</a>
+        <a href="index.html#featured">Referenciák</a>
+        <a href="#contact">Kapcsolat</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Keresés">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+        <a href="#contact" class="btn btn-yellow">
+          Ajánlatkérés
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menü megnyitása">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile menu overlay -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigáció">
+  <div class="mm-top">
+    <a href="index.html" class="logo" aria-label="Mecsek Menedzsment">
+      <img src="uploads/MM-horizontal.png" alt="Mecsek Menedzsment Kft.">
+    </a>
+    <button class="mm-close" id="mmClose" aria-label="Bezárás">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <a href="index.html" class="mm-link">Főoldal</a>
+  <a href="rolunk.html" class="mm-link active">Rólunk</a>
+  <a href="index.html#services" class="mm-link">Szolgáltatások</a>
+  <a href="#" class="mm-link">Kompetenciák</a>
+  <a href="index.html#featured" class="mm-link">Referenciák</a>
+  <a href="#contact" class="mm-link">Kapcsolat</a>
+  <a href="#contact" class="btn btn-yellow mm-cta" style="justify-content:center">
+    Ajánlatkérés
+    <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+  </a>
+  <div class="mm-foot">
+    <a href="tel:+36705200034"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.95.68l1.5 4.49a1 1 0 01-.5 1.2l-2.04 1.02a11 11 0 005.5 5.5l1.02-2.04a1 1 0 011.2-.5l4.49 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>+36 70 520 0034</a>
+    <a href="mailto:info.mecsekmenedzsment@gmail.com"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>info.mecsekmenedzsment@gmail.com</a>
+  </div>
+</div>
+
+<!-- ========== PAGE HERO ========== -->
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Útvonal">
+      <a href="index.html">Főoldal</a>
+      <span class="sep">›</span>
+      <span class="here">Rólunk</span>
+    </nav>
+    <span class="eyebrow on-dark">01 — Cégbemutatkozás</span>
+    <h1>Független mérnöki<br><span class="accent">tanácsadó iroda.</span></h1>
+    <p class="lead on-dark">
+      A Mecsek Menedzsment Kft. magasan kvalifikált, független mérnöki tanácsadó iroda Pécsen.
+      Az építési beruházások teljes életciklusát szakmailag felügyeljük — az előkészítéstől
+      a projektzárásig.
+    </p>
+  </div>
+</section>
+
+<!-- ========== ABOUT (extended intro) ========== -->
+<section class="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img">
+        <div class="img-inner" style="background-image:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1000&q=80&auto=format&fit=crop');background-size:cover;background-position:center"></div>
+        <div class="badge">
+          <div class="yr">30<span style="font-size:28px">+</span></div>
+          <div class="txt">Szakági<br>kompetencia<br>egy irodában</div>
+        </div>
+      </div>
+      <div class="about-content">
+        <span class="eyebrow">02 — Kik vagyunk?</span>
+        <h2>Egy<br>iroda. Minden<br><span class="y">szakterület.</span></h2>
+        <p>
+          A Mecsek Menedzsment Kft. mérnöki tanácsadó iroda, amely a megrendelők
+          (építtetők) oldalán látja el a beruházások szakmai felügyeletét.
+          Sem kivitelezőhöz, sem szállítóhoz nem kötődünk — a véleményünk
+          mindig az építtető és a szakmai igazság érdekét szolgálja.
+        </p>
+        <p>
+          Erősségünk a rendkívül széles kompetenciaspektrum: vízügyi, közlekedési,
+          mélyépítési, magasépítési és hírközlési szakterületek — mindezek mellett
+          hatósági és igazságügyi szakértői jogosultságokkal együtt.
+          Két FIDIC mérnökünk és 30+ aktív szakági jogosultságunk révén
+          komplex projekteket is teljes körűen le tudunk fedni.
+        </p>
+        <ul class="about-checks">
+          <li>
+            <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            Független szakmai állásfoglalás
+          </li>
+          <li>
+            <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            FIDIC minősített mérnökök
+          </li>
+          <li>
+            <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            Igazságügyi szakértői jogosultság
+          </li>
+          <li>
+            <svg fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            Teljes életciklus-támogatás
+          </li>
+        </ul>
+        <a href="#contact" class="btn btn-outline-dark">
+          Lépjen velünk kapcsolatba
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NUMBERS ========== -->
+<section class="numbers">
+  <div class="numbers-grid">
+    <div class="num-cell">
+      <div class="n-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9-4 9 4-9 4-9-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>
+      </div>
+      <div>
+        <div class="n-val">30<sup>+</sup></div>
+        <div class="n-lbl">Szakági<br>jogosultság</div>
+      </div>
+    </div>
+    <div class="num-cell">
+      <div class="n-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15c2.761 0 5-2.239 5-5V5H7v5c0 2.761 2.239 5 5 5zM12 15v4m-4 2h8M7 5H4v3a3 3 0 003 3M17 5h3v3a3 3 0 01-3 3"/></svg>
+      </div>
+      <div>
+        <div class="n-val">2</div>
+        <div class="n-lbl">FIDIC<br>mérnök</div>
+      </div>
+    </div>
+    <div class="num-cell">
+      <div class="n-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M12 3l8 4v5c0 4.5-3.5 8.5-8 9-4.5-.5-8-4.5-8-9V7l8-4z"/></svg>
+      </div>
+      <div>
+        <div class="n-val">5</div>
+        <div class="n-lbl">Fő<br>szolgáltatási terület</div>
+      </div>
+    </div>
+    <div class="num-cell">
+      <div class="n-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9l9-6 9 6v12H3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 21V12h6v9"/></svg>
+      </div>
+      <div>
+        <div class="n-val">1,5<sup>Md</sup></div>
+        <div class="n-lbl">Ft értékű aktív<br>beruházás</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ORG CHART ========== -->
+<section class="org">
+  <div class="container">
+    <div class="section-head">
+      <div class="txt">
+        <span class="eyebrow">03 — Szervezeti struktúra</span>
+        <h2>Vezetés és<br>szakmai <span style="color:var(--yellow)">felelősök.</span></h2>
+        <p class="lead">
+          Egy ügyvezető és két vezető mérnök — kompakt csapat, amelyben minden
+          döntésnek egyértelmű szakmai felelőse van.
+        </p>
+      </div>
+    </div>
+
+    <div class="org-chart" aria-label="Szervezeti felépítés">
+      <div class="org-row">
+        <div class="org-card lead">
+          <span class="role">Ügyvezető</span>
+          <h3>Elekes Judit Mária</h3>
+          <p class="area">Pénzügyi és közbeszerzési vezető</p>
+        </div>
+      </div>
+      <div class="org-connector" aria-hidden="true"></div>
+      <div class="org-row row-2">
+        <div class="org-card">
+          <span class="role">Vezető mérnök</span>
+          <h3>Beke László</h3>
+          <p class="area">Vízügy · Mély- és magasépítés ·<br>Közlekedés · Hírközlés</p>
+        </div>
+        <div class="org-card">
+          <span class="role">Vezető mérnök</span>
+          <h3>Farkas Pál András</h3>
+          <p class="area">Magas- és mélyépítés ·<br>Beruházáslebonyolítás</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DETAILED PROFILES ========== -->
+<section class="profiles">
+  <div class="container">
+    <div class="section-head">
+      <div class="txt">
+        <span class="eyebrow">04 — Vezető szakemberek</span>
+        <h2>Akiken a projekt<br>biztonsága <span style="color:var(--yellow)">múlik.</span></h2>
+        <p class="lead">
+          Vezetőink végzettsége, szakmérnöki képesítése és aktív hatósági
+          jogosultságai garantálják, hogy minden beruházást a jogszabályoknak,
+          szabványoknak és szerződéseknek megfelelően viszünk végig.
+        </p>
+      </div>
+    </div>
+
+    <!-- Profile 1: Elekes Judit Mária -->
+    <article class="profile">
+      <div class="profile-img" style="background-image:url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=900&q=80&auto=format&fit=crop')">
+        <span class="num-tape">01 — Ügyvezető</span>
+        <span class="corner-meta">Pénzügy · közbeszerzés</span>
+      </div>
+      <div class="profile-body">
+        <span class="role">Pénzügyi & közbeszerzési vezető</span>
+        <h3>Elekes Judit Mária</h3>
+        <p class="bio">
+          A cég ügyvezetője, a pénzügyi és közbeszerzési folyamatok felelős vezetője.
+          Okleveles közgazda végzettségével és közbeszerzési referensi képesítésével
+          biztosítja, hogy minden projekt gazdaságilag és jogi szempontból is
+          rendezett mederben fusson — a tervezéstől az elszámolásig.
+        </p>
+
+        <div class="cred-group">
+          <h5>Végzettségek &amp; képesítések</h5>
+          <ul class="cred-list">
+            <li>Okleveles közgazda</li>
+            <li>Közbeszerzési referens</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Profile 2: Beke László -->
+    <article class="profile">
+      <div class="profile-img" style="background-image:url('https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?w=900&q=80&auto=format&fit=crop')">
+        <span class="num-tape">02 — Vezető mérnök</span>
+        <span class="corner-meta">Vízügy · FIDIC</span>
+      </div>
+      <div class="profile-body">
+        <span class="role">Vezető mérnök · FIDIC Mérnök</span>
+        <h3>Beke László</h3>
+        <p class="bio">
+          A cég legszélesebb szakterületi kompetenciával rendelkező mérnöke.
+          Mélyépítészi üzemmérnöki, vízellátás-vízkezelés és csatornázás-szennyvíztisztítás
+          szakmérnöki diplomával, FIDIC mérnöki minősítéssel. Aktív hatósági
+          jogosultságai a vízügytől a magasépítésig, a közlekedéstől a hírközlésig
+          terjednek.
+        </p>
+
+        <div class="cred-group">
+          <h5>Végzettségek</h5>
+          <ul class="cred-list">
+            <li>Mélyépítészi üzemmérnök (Építőmérnök)</li>
+            <li>Vízellátás-vízkezelés szakmérnök</li>
+            <li>Csatornázás-szennyvíztisztítás szakmérnök</li>
+            <li class="hl">FIDIC Mérnök</li>
+          </ul>
+        </div>
+
+        <div class="cred-group">
+          <h5>Vízgazdálkodás &amp; vízügy</h5>
+          <ul class="cred-list">
+            <li><span class="code">SZVV-3.2</span>Ivó- és ipari vízellátás</li>
+            <li><span class="code">SZVV-3.3</span>Víztisztítás</li>
+            <li><span class="code">SZVV-3.4</span>Szennyvíztisztítás</li>
+            <li><span class="code">SZVV-3.5</span>Árvízmentesítés, vízrendezés</li>
+            <li><span class="code">ME-VZ</span>Műszaki ellenőrzés</li>
+            <li><span class="code">MV-VZ</span>Felelős m. vezetés</li>
+            <li><span class="code">VZ</span>Vizimérnöki (korl.)</li>
+            <li><span class="code">SZÉM3</span>Szakértés</li>
+            <li><span class="code">SZÉM3.1.1</span>Nagytérségi vízgazd.</li>
+            <li><span class="code">SZÉM3.1.2</span>Árvízmentesítés szakértés</li>
+            <li><span class="code">SZÉM3.1.3</span>Vízépítési nagyműtárgyak</li>
+            <li><span class="code">SZÉM3.2.1</span>Ivó- és ipari vízellátás</li>
+            <li><span class="code">SZÉM3.2.2</span>Víz- és szennyvíztisztítás</li>
+            <li><span class="code">SZÉM3.3.1</span>Vízgazd. monitoring</li>
+            <li><span class="code">SZÉM3.3.2</span>Hidrológia, hidraulika</li>
+            <li><span class="code">SZÉM3.3.3</span>Felszín alatti vizek</li>
+            <li><span class="code">SZÉM3.3.4</span>Vízminőség-védelem</li>
+            <li><span class="code">SZÉM3.3.5</span>Vízgépészet</li>
+          </ul>
+        </div>
+
+        <div class="cred-group">
+          <h5>Magas- és mélyépítés</h5>
+          <ul class="cred-list">
+            <li><span class="code">MV-É</span>Általános építmények f.m.v.</li>
+            <li><span class="code">ME-É</span>Magasépítés m. ellenőrzés</li>
+            <li><span class="code">ME-M</span>Mélyépítés m. ellenőrzés</li>
+            <li><span class="code">MV-M</span>Mélyépítés f.m.v.</li>
+            <li><span class="code">T</span>Tartószerkezeti (korl.)</li>
+            <li><span class="code">GT</span>Geotechnikai (korl.)</li>
+          </ul>
+        </div>
+
+        <div class="cred-group">
+          <h5>Közlekedés &amp; hírközlés</h5>
+          <ul class="cred-list">
+            <li><span class="code">ME-KÉ</span>Közlekedési m. ellenőrzés</li>
+            <li><span class="code">MV-KÉ-R</span>Közlekedési f.m.v. (rész)</li>
+            <li><span class="code">ME-HI</span>Hírközlési m. ellenőrzés</li>
+            <li><span class="code">MV-HI</span>Hírközlési f.m.v.</li>
+          </ul>
+        </div>
+
+        <div class="cred-group">
+          <h5>Környezet · energetika · egyéb</h5>
+          <ul class="cred-list">
+            <li><span class="code">SZKV-1.1</span>Hulladékgazdálkodás</li>
+            <li><span class="code">SZKV-1.3</span>Víz- és földtani közeg védelem</li>
+            <li><span class="code">TÉ</span>Energetikai tanúsítás</li>
+            <li><span class="code">SZB</span>Építési beruházási szakértés</li>
+            <li class="hl"><span class="code">BL</span>Beruházáslebonyolítás</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Profile 3: Farkas Pál András -->
+    <article class="profile">
+      <div class="profile-img" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80&auto=format&fit=crop')">
+        <span class="num-tape">03 — Vezető mérnök</span>
+        <span class="corner-meta">Magas- · mélyépítés · FIDIC</span>
+      </div>
+      <div class="profile-body">
+        <span class="role">Vezető mérnök · FIDIC Mérnök</span>
+        <h3>Farkas Pál András</h3>
+        <p class="bio">
+          Építőmérnök, atomerőművi üzemeltetési szakmérnök, FIDIC mérnöki minősítéssel.
+          Szerkezet-építőmérnöki tanulmányai folyamatban. Magasépítési, mélyépítési,
+          közlekedési és vízgazdálkodási projektek műszaki ellenőrzésében,
+          beruházáslebonyolításban és építési beruházási szakértésben dolgozik.
+        </p>
+
+        <div class="cred-group">
+          <h5>Végzettségek</h5>
+          <ul class="cred-list">
+            <li>Építőmérnök</li>
+            <li>Atomerőművi üzemeltetési szakmérnök</li>
+            <li class="hl">FIDIC Mérnök</li>
+            <li>Szerkezet-Építőmérnök <em style="font-style:italic;font-weight:500">(folyamatban)</em></li>
+          </ul>
+        </div>
+
+        <div class="cred-group">
+          <h5>Szakmai feladatkörök</h5>
+          <ul class="cred-list">
+            <li>Magasépítési m. ellenőrzés</li>
+            <li>Mélyépítési munkák m. ellenőrzése</li>
+            <li>Közlekedési építmények m. ellenőrzése</li>
+            <li>Vízgazdálkodási építmények m. ellenőrzése</li>
+            <li>Beruházáslebonyolítói feladatok</li>
+            <li>Építési beruházási szakértés</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ========== WHY US ========== -->
+<section class="why">
+  <div class="container">
+    <div class="section-head">
+      <div class="txt">
+        <span class="eyebrow">05 — Miért minket?</span>
+        <h2>Négy ok, amiért<br>érdemes velünk<br><span style="color:var(--yellow)">dolgoznia.</span></h2>
+      </div>
+    </div>
+    <div class="why-grid">
+      <div class="why-cell">
+        <div class="why-num">01</div>
+        <div class="why-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M3 12h18M3 17h18M7 3v18M12 3v18M17 3v18"/></svg>
+        </div>
+        <h4>Teljes<br>szakterületi lefedettség</h4>
+        <p>Mélyépítés, magasépítés, vízügy, közlekedés és hírközlés — mind egy irodában, egymással koherensen.</p>
+      </div>
+      <div class="why-cell">
+        <div class="why-num">02</div>
+        <div class="why-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15l-3-3h6z"/><rect x="4" y="4" width="16" height="16" stroke-linecap="round" stroke-linejoin="round"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 8h8v4H8z"/></svg>
+        </div>
+        <h4>Hatósági<br>jogosultságok</h4>
+        <p>FIDIC, MV-É, ME-É, SZVV, SZÉM, igazságügyi szakértés — minden fontos jogosultság nálunk megvan.</p>
+      </div>
+      <div class="why-cell">
+        <div class="why-num">03</div>
+        <div class="why-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 7h14M5 7l-2 5h4zM19 7l2 5h-4z"/></svg>
+        </div>
+        <h4>Független<br>állásfoglalás</h4>
+        <p>Pártatlan, szakmai döntések. Sem kivitelezőhöz, sem szállítóhoz nem kötődünk — csak a szakmai igazsághoz.</p>
+      </div>
+      <div class="why-cell">
+        <div class="why-num">04</div>
+        <div class="why-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="9" r="2" stroke-linecap="round" stroke-linejoin="round"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.5 1.8-4.5 4-5"/></svg>
+        </div>
+        <h4>Tapasztalt<br>szakember-csapat</h4>
+        <p>Okleveles építőmérnökök, szakmérnökök, közgazdász-vezetés és FIDIC mérnöki minősítés.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA BAND ========== -->
+<section class="cta-band" id="contact">
+  <div class="container">
+    <div class="cta-band-inner">
+      <div>
+        <span class="eyebrow" style="color:var(--black)">06 — Kapcsolat</span>
+        <h2 style="margin-top:16px">Van beruházása,<br>amelyhez mérnöki<br>támogatást keres?</h2>
+      </div>
+      <div class="actions">
+        <a class="tel" href="tel:+36705200034">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.95.68l1.5 4.49a1 1 0 01-.5 1.2l-2.04 1.02a11 11 0 005.5 5.5l1.02-2.04a1 1 0 011.2-.5l4.49 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
+          +36 70 520 0034
+        </a>
+        <a href="mailto:info.mecsekmenedzsment@gmail.com" class="btn">
+          Lépjen velünk kapcsolatba
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-col">
+        <a href="index.html" class="logo" style="margin-bottom:24px" aria-label="Mecsek Menedzsment Kft.">
+          <img src="uploads/MM-horizontal.png" alt="Mecsek Menedzsment Kft.">
+        </a>
+        <p style="margin-top:20px;max-width:36ch">
+          Független mérnöki tanácsadó iroda Pécsről. Az építési beruházások teljes
+          életciklusát szakmailag felügyeljük — az előkészítéstől a projektzárásig.
+        </p>
+        <div class="footer-contact">
+          <div class="ln">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>7693 Pécs, Tátika utca 11.</span>
+          </div>
+          <div class="ln">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.95.68l1.5 4.49a1 1 0 01-.5 1.2l-2.04 1.02a11 11 0 005.5 5.5l1.02-2.04a1 1 0 011.2-.5l4.49 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
+            <a href="tel:+36705200034">+36 70 520 0034</a>
+          </div>
+          <div class="ln">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <a href="mailto:info.mecsekmenedzsment@gmail.com">info.mecsekmenedzsment@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Szolgáltatások</h5>
+        <ul>
+          <li><a href="#">Műszaki ellenőrzés</a></li>
+          <li><a href="#">Mérnöki tanácsadás</a></li>
+          <li><a href="#">Beruházáslebonyolítás</a></li>
+          <li><a href="#">Igazságügyi szakértés</a></li>
+          <li><a href="#">Építésügyi szakértés</a></li>
+        </ul>
+        <div style="margin-top:32px">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--white);margin-bottom:12px">Kövessen minket</div>
+          <div class="socials" style="gap:10px">
+            <a href="#" aria-label="LinkedIn" style="width:36px;height:36px;border:1px solid #222;display:grid;place-items:center;color:#A8A8A8;transition:all .2s" onmouseover="this.style.background='var(--yellow)';this.style.color='var(--black)';this.style.borderColor='var(--yellow)'" onmouseout="this.style.background='';this.style.color='';this.style.borderColor='#222'">
+              <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 112.5 6a2.5 2.5 0 012.48-2.5zM3 8h4v13H3zM10 8h3.8v1.8h.06a4.17 4.17 0 013.76-2.06c4.02 0 4.76 2.65 4.76 6.1V21h-4v-5.8c0-1.38-.02-3.15-1.92-3.15-1.92 0-2.21 1.5-2.21 3.05V21h-4V8z"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook" style="width:36px;height:36px;border:1px solid #222;display:grid;place-items:center;color:#A8A8A8;transition:all .2s" onmouseover="this.style.background='var(--yellow)';this.style.color='var(--black)';this.style.borderColor='var(--yellow)'" onmouseout="this.style.background='';this.style.color='';this.style.borderColor='#222'">
+              <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0022 12z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Információk</h5>
+        <ul>
+          <li><a href="rolunk.html">Rólunk</a></li>
+          <li><a href="#">Kompetenciák</a></li>
+          <li><a href="#">Referenciák</a></li>
+          <li><a href="#">Kapcsolat</a></li>
+          <li><a href="#">Adatvédelem</a></li>
+          <li><a href="#">Impresszum</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 Mecsek Menedzsment Kft. Minden jog fenntartva.</div>
+      <div class="legal">
+        <a href="#">Adatvédelem</a>
+        <a href="#">Impresszum</a>
+        <a href="#">Sütikezelés</a>
+      </div>
+    </div>
+  </div>
+  <div class="sun-strip"></div>
+</footer>
+
+<script>
+  // animate number cells in
+  document.querySelectorAll('.num-cell').forEach((cell,i)=>{
+    cell.style.opacity='0';cell.style.transform='translateY(16px)';
+    setTimeout(()=>{cell.style.transition='opacity .5s ease, transform .5s ease';cell.style.opacity='1';cell.style.transform='translateY(0)'},200+i*120);
+  });
+
+  // hamburger / mobile menu
+  const hamburger=document.getElementById('hamburger');
+  const mm=document.getElementById('mobileMenu');
+  const mmClose=document.getElementById('mmClose');
+  function closeMM(){mm.classList.remove('open');document.body.style.overflow=''}
+  if(hamburger){hamburger.addEventListener('click',()=>{mm.classList.add('open');document.body.style.overflow='hidden'})}
+  if(mmClose){mmClose.addEventListener('click',closeMM)}
+  if(mm){mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMM))}
+
+  // sticky header shadow
+  const header=document.querySelector('.header');
+  window.addEventListener('scroll',()=>{
+    if(window.scrollY>12){header.style.boxShadow='0 6px 24px rgba(0,0,0,.06)'}
+    else{header.style.boxShadow='none'}
+  });
+</script>
+
+</body>
+</html>
